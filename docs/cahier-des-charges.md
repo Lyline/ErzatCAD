@@ -57,11 +57,11 @@ et ses choix techniques doivent toutefois refléter les pratiques d'un développ
 | Élément | Choix |
 |---|---|
 | Langage | C++20 (baseline OCCT 8.0 = C++17 ; cwt-cucumber exige C++20) |
-| OCCT | 8.0.2 — <https://github.com/Open-Cascade-SAS/OCCT/releases> |
-| Qt | 6.x (Widgets) |
+| OCCT | 8.0.1 via Conan (dernière recette Conan Center publiée ; passage à 8.0.2 dès publication de la recette — même série 8.0) |
+| Qt | 6.8.5 LTS (Widgets) |
 | Build | CMake ≥ 3.16, Ninja, IDE CLion |
 | OS de développement | Windows 11 |
-| Compilateur | À définir en début d'A0 (recommandation : MSVC / Visual Studio Build Tools 2022) |
+| Compilateur | MSVC 2022 (toolchain 194, via Visual Studio Build Tools 2022 — binaires Conan précompilés OCCT et Qt disponibles ; CLion reste l'IDE unique) |
 | Dépendances | Conan 2 — `conanfile.txt` avec versions figées (OCCT, Qt, GoogleTest, cwt-cucumber) |
 | Tests unitaires | GoogleTest |
 | Tests BDD | cwt-cucumber (Gherkin) — <https://those1990.github.io/cwt-cucumber/> |
@@ -332,7 +332,7 @@ les volumes attendus ; tout le chemin undo/redo se rejoue sans erreur ; la couve
 | Couverture 100 % sur le code d'affichage OCCT (phase B) | Encapsulation du viewer, tests headless, refactoring systématique |
 | Sélection de faces pour le fillet (complexité OCCT) | Sélection par index côté API métier (A7) ; l'interaction souris n'arrive qu'en C6 |
 | cwt-cucumber : projet maintenu par une seule personne | Versions figées dans `conanfile.txt` ; coût de remplacement faible vu la taille du projet |
-| Compilateur Windows non encore défini | Décision en début d'A0 ; MSVC recommandé (binaires Conan disponibles, alignement OCCT) |
+| Compilateur Windows non défini au moment du cadrage | Décidé en A0 : MSVC 2022 (toolchain 194) pour bénéficier des binaires Conan précompilés OCCT/Qt ; VS 2026 Build Tools installé mais non utilisé par ce projet |
 
 ## 10. Références
 

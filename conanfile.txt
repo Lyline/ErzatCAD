@@ -1,0 +1,17 @@
+[requires]
+opencascade/8.0.1
+qt/6.8.5
+gtest/1.18.0
+cwt-cucumber/2.7
+
+[options]
+opencascade/*:shared=False
+qt/*:shared=True
+
+[generators]
+CMakeDeps
+CMakeToolchain
+VirtualRunEnv
+
+[layout]
+cmake_layout

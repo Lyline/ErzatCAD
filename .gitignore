@@ -1,0 +1,14 @@
+# Build / Conan generated
+build*/
+cmake-build-*/
+CMakeUserPresets.json
+
+# IDE
+.idea/
+.vs/
+.vscode/
+*.user
+
+# OS
+Thumbs.db
+.DS_Store
