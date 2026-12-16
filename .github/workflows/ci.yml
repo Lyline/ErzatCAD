@@ -13,7 +13,10 @@ concurrency:
 jobs:
   build-test-coverage:
     name: Build, tests, couverture (Windows / MSVC)
-    runs-on: windows-latest
+    # Image windows-2022 : embarque VS 2022 (msvc 194), requis pour les
+    # binaires Conan précompilés (risque §9). windows-latest est passé à
+    # VS 2026, sans VS 2022 ni binaires disponibles.
+    runs-on: windows-2022
     timeout-minutes: 120
 
     steps:
