@@ -25,6 +25,14 @@ jobs:
         with:
           python-version: '3.12'
 
+      # windows-latest embarque VS 2026 par défaut : sans cette étape, Conan
+      # ne trouve pas de binaires précompilés (msvc 195+) et tente des builds
+      # source qui échouent. Le projet est ancré sur VS 2022 (msvc 194).
+      - name: Setup MSVC 2022
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          vsversion: 2022
+
       - name: Cache Conan
         uses: actions/cache@v4
         with:
