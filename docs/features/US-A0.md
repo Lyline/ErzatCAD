@@ -37,6 +37,16 @@ Feature: Socle projet
 5. Premier scénario cwt-cucumber vert (`smoke.feature`).
 6. Mesure de couverture locale vérifiée.
 
+### Couverture (fait)
+
+- Outil : OpenCppCoverage 0.9.9 (natif MSVC), installé via winget.
+- Cible CMake `coverage` : lance les binaires de test sous OpenCppCoverage, agrège les
+  passes (`--input_coverage`), produit `build/coverage/report/index.html` (HTML) et
+  `build/coverage/coverage.xml` (Cobertura).
+- Filtre `--sources domain` : seuls nos fichiers sont mesurés, les deps sont hors périmètre.
+- Cibles du projet compilées avec `/Zi` + `/DEBUG` (PDB) même en Release — sans PDB la
+  mesure est vide (piège constaté).
+
 ### Convention de cycle (arrêtée à l'A0, valable pour toutes les US)
 
 Pour chaque fonctionnalité, le cycle est BDD-first :
@@ -62,6 +72,6 @@ le BDD est donc passé directement.
 
 ## Critères d'acceptation
 
-- `cmake --build` et les tests passent depuis CLion sur Windows 11.
-- Le choix du compilateur (MSVC 2022, toolchain 194) est acté et documenté dans le README.
-- La couverture est mesurable localement. *(restant : non encore mis en place)*
+- `cmake --build` et les tests passent depuis CLion sur Windows 11. ✅
+- Le choix du compilateur (MSVC 2022, toolchain 194) est acté et documenté dans le README. ✅
+- La couverture est mesurable localement. ✅ (`cmake --build --preset conan-release --target coverage`)

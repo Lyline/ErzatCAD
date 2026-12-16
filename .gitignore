@@ -12,3 +12,6 @@ CMakeUserPresets.json
 # OS
 Thumbs.db
 .DS_Store
+
+# OpenCppCoverage
+LastCoverageResults.log

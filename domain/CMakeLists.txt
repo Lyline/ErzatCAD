@@ -3,6 +3,13 @@ add_library(erzatcad_domain
 )
 add_library(erzatcad::domain ALIAS erzatcad_domain)
 
+# Couverture (OpenCppCoverage) : infos de debug meme en Release, uniquement
+# sur nos cibles (les deps OCCT/Qt restent sans PDB, on ne les mesure pas).
+if(MSVC)
+    target_compile_options(erzatcad_domain PRIVATE /Zi)
+    target_link_options(erzatcad_domain INTERFACE /DEBUG)
+endif()
+
 target_include_directories(erzatcad_domain
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
