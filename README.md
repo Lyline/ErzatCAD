@@ -1,5 +1,7 @@
 # ErzatCAD
 
+[![CI](https://github.com/Lyline/ErzatCAD/actions/workflows/ci.yml/badge.svg)](https://github.com/Lyline/ErzatCAD/actions/workflows/ci.yml)
+
 Application de CAO 3D pédagogique en C++20 / OCCT / Qt, préparation au projet Leb-Pro.
 Voir [docs/cahier-des-charges.md](docs/cahier-des-charges.md) et les feuilles de route par
 fonctionnalité dans [docs/features/](docs/features/).
@@ -70,6 +72,12 @@ Seule la couverture de `domain/` est mesurée (`--sources domain`) ; les dépend
 sont hors périmètre. Les cibles du projet sont compilées avec `/Zi` + `/DEBUG` (PDB) même en
 Release pour permettre la mesure. Objectif projet : 100 % de lignes sur `domain` et `app`
 (cf. cahier des charges §5.3).
+
+## Intégration continue
+
+GitHub Actions (`.github/workflows/ci.yml`) sur runner Windows (MSVC) : Conan (avec cache),
+build, CTest, couverture OpenCppCoverage et **échec du build si le seuil de 100 % de lignes
+n'est pas atteint**. Le rapport de couverture est publié en artefact à chaque exécution.
 
 ## Arborescence
 

@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-coverage:
+    name: Build, tests, couverture (Windows / MSVC)
+    runs-on: windows-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cache Conan
+        uses: actions/cache@v4
+        with:
+          path: ~/.conan2
+          key: conan-windows-${{ hashFiles('conanfile.txt') }}
+          restore-keys: conan-windows-
+
+      - name: Install Conan
+        run: pip install conan
+
+      - name: Conan profile (cppstd=20 requis par cwt-cucumber)
+        shell: pwsh
+        run: |
+          conan profile detect --force
+          $profile = Join-Path $env:USERPROFILE '.conan2\profiles\default'
+          (Get-Content $profile) -replace 'cppstd=\d+', 'cppstd=20' |
+            Set-Content $profile
+          Get-Content $profile
+
+      - name: Conan install (deps précompilées MSVC)
+        run: conan install . --build=missing
+
+      - name: Configure CMake
+        run: cmake --preset conan-default
+
+      - name: Build
+        run: cmake --build --preset conan-release
+
+      - name: Tests (CTest)
+        run: ctest --preset conan-release --output-on-failure
+
+      - name: Install OpenCppCoverage
+        run: choco install opencppcoverage -y --no-progress
+
+      - name: Couverture
+        run: cmake --build --preset conan-release --target coverage
+
+      - name: Seuil de couverture 100 % (cahier des charges §5.3)
+        shell: pwsh
+        run: |
+          [xml]$cov = Get-Content build/coverage/coverage.xml
+          $rate = [double]$cov.coverage.line-rate
+          Write-Host "Line coverage: $($rate * 100) %"
+          if ($rate -lt 1.0) {
+            Write-Host "::error::Couverture insuffisante ($($rate * 100) % < 100 %)"
+            exit 1
+          }
+
+      - name: Upload rapport de couverture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: |
+            build/coverage/report/
+            build/coverage/coverage.xml
