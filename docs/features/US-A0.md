@@ -37,8 +37,31 @@ Feature: Socle projet
 5. Premier scénario cwt-cucumber vert (`smoke.feature`).
 6. Mesure de couverture locale vérifiée.
 
+### Convention de cycle (arrêtée à l'A0, valable pour toutes les US)
+
+Pour chaque fonctionnalité, le cycle est BDD-first :
+
+1. Écrire le `.feature` (mots-clés Gherkin en anglais — cwt-cucumber 2.7 ne supporte que
+   english/german/spanish —, texte des steps en français) → BDD rouge (steps undefined).
+2. Implémenter les steps avec du code lisible (pilotage uniquement, aucune logique) → BDD
+   toujours rouge (assertions).
+3. Écrire le test unitaire à partir du code des steps, sur l'API métier appelée → TU rouge.
+4. Implémenter l'API métier pour passer le TU → TU vert.
+5. Rejouer le scénario → BDD vert (la chaîne complète est prouvée).
+
+Cas particulier du smoke test A0 : la classe `Document` existait déjà (conduite par le TU),
+le BDD est donc passé directement.
+
+### Notes techniques (cwt-cucumber 2.7)
+
+- Le runner fournit son propre `main()` (`cucumber.lib`) : les binaires de test BDD n'écrivent
+  pas de `main`.
+- Cible CMake : `cwt-cucumber::cwt-cucumber`, après `find_package(cwt-cucumber CONFIG REQUIRED)`.
+- Le dossier des `.feature` est passé en argument du binaire dans `add_test`.
+- Gherkin français non supporté : `#language: fr` sans effet, mots-clés anglais obligatoires.
+
 ## Critères d'acceptation
 
 - `cmake --build` et les tests passent depuis CLion sur Windows 11.
 - Le choix du compilateur (MSVC 2022, toolchain 194) est acté et documenté dans le README.
-- La couverture est mesurable localement.
+- La couverture est mesurable localement. *(restant : non encore mis en place)*
