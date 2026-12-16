@@ -17,7 +17,18 @@ ErzatCAD est une application d'apprentissage. Elle n'a pas d'objectif commercial
 et ses choix techniques doivent toutefois refléter les pratiques d'un développement professionnel
 (gestion de dépendances, tests, BDD, revue de code, gitflow).
 
-### 1.2 Objectifs pédagogiques
+### 1.2 Mode de développement — pair programming
+
+Le développement se fait en **pair programming** avec un assistant IA (Mistral Vibe) :
+
+- **le pilote** (l'auteur du projet) écrit le code ;
+- **l'observateur** (l'assistant) vérifie le code écrit, propose des corrections, aide au
+  diagnostic des erreurs OCCT/CMake/Conan, rédige et relit les tests.
+
+L'assistant peut également produire du code à la demande du pilote ; dans tous les cas, le pilote
+comprend, valide et assume chaque ligne qui entre dans le dépôt.
+
+### 1.3 Objectifs pédagogiques
 
 - Comprendre les concepts OCCT :
   - B-Rep (solides, faces, arêtes), types `TopoDS`, géométrie `gp`
@@ -146,6 +157,18 @@ A0 → A1 → A2 → A3 → A4 → A5 → A6 → A7 → A8 → B1 → C1 → C2 
 ```
 
 ## 8. User Stories
+
+**Organisation par fonctionnalité.** Chaque fonctionnalité (US) fait l'objet d'un fichier dédié
+`docs/features/US-<id>.md` (ex. `docs/features/US-A1.md`) contenant :
+
+1. l'objectif de la fonctionnalité ;
+2. le plan d'implémentation (fichiers, classes, APIs) ;
+3. les user stories rédigées en Gherkin (nominal + limites) ;
+4. la chronologie d'implémentation (étapes ordonnées, TDD) ;
+5. les critères d'acceptation.
+
+Le présent document reste la référence d'ensemble ; le fichier par US est la feuille de route
+d'exécution, mise à jour au fil de l'implémentation.
 
 Convention : chaque US est rédigée en Gherkin (Given/When/Then) au début de son implémentation ;
 le même scénario est exécuté sur `@metier` puis sur `@gui` quand l'US a une interface.

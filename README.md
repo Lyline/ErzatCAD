@@ -1,7 +1,11 @@
 # ErzatCAD
 
 Application de CAO 3D pédagogique en C++20 / OCCT / Qt, préparation au projet Leb-Pro.
-Voir [docs/cahier-des-charges.md](docs/cahier-des-charges.md).
+Voir [docs/cahier-des-charges.md](docs/cahier-des-charges.md) et les feuilles de route par
+fonctionnalité dans [docs/features/](docs/features/).
+
+**Mode de développement** : pair programming avec un assistant IA — le pilote écrit le code,
+l'assistant vérifie, aide et relit.
 
 ## Environnement de développement (Windows 11)
 
@@ -36,24 +40,25 @@ compiler.runtime=dynamic
 
 ```
 conan install . --build=missing
-cmake --preset conan-release
+cmake --preset conan-default
 cmake --build --preset conan-release
 ctest --preset conan-release --output-on-failure
 ```
 
 Le premier `conan install` télécharge OCCT, Qt, GoogleTest et cwt-cucumber (plusieurs
-centaines de Mo, une seule fois).
+centaines de Mo, une seule fois) ; ensuite tout provient du cache local Conan.
 
 Dans CLion : ouvrir le dossier racine, puis dans *Settings → Build, Execution,
-Deployment → CMake*, activer le profil de preset `conan-release`. Les tests apparaissent
+Deployment → CMake*, activer le profil de preset `conan-default`. Les tests apparaissent
 dans le panneau CTest.
 
 ## Arborescence
 
 ```
-domain/       Couche métier OCCT pure (aucune dépendance Qt)
-domain/tests  Tests GoogleTest + scénarios Gherkin (cwt-cucumber)
-docs/         Cahier des charges
+domain/        Couche métier OCCT pure (aucune dépendance Qt)
+domain/tests   Tests GoogleTest + scénarios Gherkin (cwt-cucumber)
+docs/          Cahier des charges + feuilles de route par fonctionnalité
+app/           Application Qt (à partir de la phase C)
 ```
 
 ## Notes de versions
