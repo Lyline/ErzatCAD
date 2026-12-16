@@ -36,9 +36,9 @@ compiler.runtime=dynamic
 
 ```
 conan install . --build=missing
-cmake --preset conan-release
-cmake --build --preset conan-release
-ctest --preset conan-release --output-on-failure
+cmake --preset conan-default
+cmake --build --preset conan-default
+ctest --preset conan-default --output-on-failure
 ```
 
 Le premier `conan install` télécharge OCCT, Qt, GoogleTest et cwt-cucumber (plusieurs
