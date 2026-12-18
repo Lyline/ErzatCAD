@@ -9,12 +9,13 @@ locale build + tests + couverture.
 ## Plan d'implémentation
 
 - Dépôt : `main` + `develop`, branche `feature/A0-socle-projet`.
-- `CMakeLists.txt` racine (C++20, Ninja, presets Conan).
-- `conanfile.txt` : OCCT 8.0.1 (→ 8.0.2 dès recette publiée), Qt 6.8.5, GoogleTest, cwt-cucumber,
-  versions figées.
+- `CMakeLists.txt` racine (C++20, presets Conan, générateur VS 2022 en local et en CI).
+- `conanfile.txt` : OCCT 8.0.1 (→ 8.0.2 dès recette publiée), GoogleTest, cwt-cucumber,
+  versions figées. Qt 6.8.5 retiré temporairement (fallback §9 : pas de binaire précompilé,
+  à remettre au début de la phase C).
 - `domain/` : bibliothèque `erzatcad_domain`, aucune dépendance Qt.
 - `domain/tests/` : cibles GoogleTest et cwt-cucumber enregistrées dans CTest.
-- Couverture : gcovr (GCC/Clang) ou équivalent natif MSVC, seuil 100 % lignes sur `domain`.
+- Couverture : OpenCppCoverage (natif MSVC), seuil 100 % lignes sur `domain`.
 
 ## User stories (Gherkin)
 
@@ -27,6 +28,18 @@ Feature: Socle projet
     Then la compilation réussit sans erreur
     And tous les tests CTest passent
 ```
+
+### Statut de ce scénario : critère d'acceptation, pas test automatisé
+
+Convention projet (arrêtée à l'A0) : chaque US a son Gherkin, mais tous les scénarios ne sont
+pas des tests automatisés. Les scénarios qui décrivent un **comportement métier** sont
+implémentés en steps cwt-cucumber (`@metier`, puis `@gui` en phase C). Les scénarios qui
+décrivent un **processus** (construction, déploiement) sont des critères de recette vérifiés
+par d'autres moyens — ici, la CI GitHub Actions, qui exécute exactement « cmake --build et
+ctest » à chaque push et PR.
+
+Implémenter celui-ci en steps qui relanceraient cmake/ctest serait circulaire (ctest
+invoquerait ctest) et redondant avec la CI. Son exécution de référence est donc le run CI.
 
 ## Chronologie d'implémentation
 
