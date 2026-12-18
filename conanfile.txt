@@ -1,0 +1,20 @@
+[requires]
+opencascade/8.0.1
+gtest/1.18.0
+cwt-cucumber/2.7
+# Qt 6.8.5 : retiré temporairement (fallback documenté, cahier des charges §9) :
+# pas de binaire précompilé pour notre config MSVC -> Conan compile Qt depuis
+# la source (~1h15 en CI). À remettre au début de la phase C.
+# qt/6.8.5
+
+[options]
+opencascade/*:shared=False
+qt/*:shared=True
+
+[generators]
+CMakeDeps
+CMakeToolchain
+VirtualRunEnv
+
+[layout]
+cmake_layout

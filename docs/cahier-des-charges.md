@@ -17,7 +17,18 @@ ErzatCAD est une application d'apprentissage. Elle n'a pas d'objectif commercial
 et ses choix techniques doivent toutefois refléter les pratiques d'un développement professionnel
 (gestion de dépendances, tests, BDD, revue de code, gitflow).
 
-### 1.2 Objectifs pédagogiques
+### 1.2 Mode de développement — pair programming
+
+Le développement se fait en **pair programming** avec un assistant IA (Mistral Vibe) :
+
+- **le pilote** (l'auteur du projet) écrit le code ;
+- **l'observateur** (l'assistant) vérifie le code écrit, propose des corrections, aide au
+  diagnostic des erreurs OCCT/CMake/Conan, rédige et relit les tests.
+
+L'assistant peut également produire du code à la demande du pilote ; dans tous les cas, le pilote
+comprend, valide et assume chaque ligne qui entre dans le dépôt.
+
+### 1.3 Objectifs pédagogiques
 
 - Comprendre les concepts OCCT :
   - B-Rep (solides, faces, arêtes), types `TopoDS`, géométrie `gp`
@@ -57,11 +68,11 @@ et ses choix techniques doivent toutefois refléter les pratiques d'un développ
 | Élément | Choix |
 |---|---|
 | Langage | C++20 (baseline OCCT 8.0 = C++17 ; cwt-cucumber exige C++20) |
-| OCCT | 8.0.2 — <https://github.com/Open-Cascade-SAS/OCCT/releases> |
-| Qt | 6.x (Widgets) |
+| OCCT | 8.0.1 via Conan (dernière recette Conan Center publiée ; passage à 8.0.2 dès publication de la recette — même série 8.0) |
+| Qt | 6.8.5 LTS (Widgets) |
 | Build | CMake ≥ 3.16, Ninja, IDE CLion |
 | OS de développement | Windows 11 |
-| Compilateur | À définir en début d'A0 (recommandation : MSVC / Visual Studio Build Tools 2022) |
+| Compilateur | MSVC 2022 (toolchain 194, via Visual Studio Build Tools 2022 — binaires Conan précompilés OCCT et Qt disponibles ; CLion reste l'IDE unique) |
 | Dépendances | Conan 2 — `conanfile.txt` avec versions figées (OCCT, Qt, GoogleTest, cwt-cucumber) |
 | Tests unitaires | GoogleTest |
 | Tests BDD | cwt-cucumber (Gherkin) — <https://those1990.github.io/cwt-cucumber/> |
@@ -146,6 +157,18 @@ A0 → A1 → A2 → A3 → A4 → A5 → A6 → A7 → A8 → B1 → C1 → C2 
 ```
 
 ## 8. User Stories
+
+**Organisation par fonctionnalité.** Chaque fonctionnalité (US) fait l'objet d'un fichier dédié
+`docs/features/US-<id>.md` (ex. `docs/features/US-A1.md`) contenant :
+
+1. l'objectif de la fonctionnalité ;
+2. le plan d'implémentation (fichiers, classes, APIs) ;
+3. les user stories rédigées en Gherkin (nominal + limites) ;
+4. la chronologie d'implémentation (étapes ordonnées, TDD) ;
+5. les critères d'acceptation.
+
+Le présent document reste la référence d'ensemble ; le fichier par US est la feuille de route
+d'exécution, mise à jour au fil de l'implémentation.
 
 Convention : chaque US est rédigée en Gherkin (Given/When/Then) au début de son implémentation ;
 le même scénario est exécuté sur `@metier` puis sur `@gui` quand l'US a une interface.
@@ -332,7 +355,7 @@ les volumes attendus ; tout le chemin undo/redo se rejoue sans erreur ; la couve
 | Couverture 100 % sur le code d'affichage OCCT (phase B) | Encapsulation du viewer, tests headless, refactoring systématique |
 | Sélection de faces pour le fillet (complexité OCCT) | Sélection par index côté API métier (A7) ; l'interaction souris n'arrive qu'en C6 |
 | cwt-cucumber : projet maintenu par une seule personne | Versions figées dans `conanfile.txt` ; coût de remplacement faible vu la taille du projet |
-| Compilateur Windows non encore défini | Décision en début d'A0 ; MSVC recommandé (binaires Conan disponibles, alignement OCCT) |
+| Compilateur Windows non défini au moment du cadrage | Décidé en A0 : MSVC 2022 (toolchain 194) pour bénéficier des binaires Conan précompilés OCCT/Qt ; VS 2026 Build Tools installé mais non utilisé par ce projet |
 
 ## 10. Références
 
