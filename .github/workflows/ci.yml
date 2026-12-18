@@ -58,6 +58,12 @@ jobs:
       - name: Conan install (deps précompilées MSVC)
         run: conan install . --build=missing
 
+      # OpenCppCoverage doit être installé AVANT la configuration CMake :
+      # find_program(OpenCppCoverage) s'exécute à la configuration et crée
+      # (ou non) la cible 'coverage'.
+      - name: Install OpenCppCoverage
+        run: choco install opencppcoverage -y --no-progress
+
       - name: Configure CMake
         run: cmake --preset conan-default
 
@@ -66,9 +72,6 @@ jobs:
 
       - name: Tests (CTest)
         run: ctest --preset conan-release --output-on-failure
-
-      - name: Install OpenCppCoverage
-        run: choco install opencppcoverage -y --no-progress
 
       - name: Couverture
         run: cmake --build --preset conan-release --target coverage
