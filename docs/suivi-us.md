@@ -50,6 +50,9 @@ Légende : ⬜ à faire · 🟡 en cours · ✅ implémentée et commitée sur s
 - [x] Scénario BDD cwt-cucumber vert (`smoke.feature`)
 - [x] Couverture 100 % localement (cible `coverage`, OpenCppCoverage)
 - [x] README (environnement, compilateur MSVC documenté)
-- [x] CI GitHub Actions (build + tests + seuil couverture 100 %)
-- [ ] CI verte (OCCT 8.0.1 compilé depuis la source — pas de binaire Conan Center ; le cache doit prendre le relais aux runs suivants)
+- [x] CI GitHub Actions verte (build + tests 2/2 + seuil couverture 100 %)
+      — OCCT 8.0.1 compilé depuis la source (~1h, pas de binaire Conan Center) ;
+      le cache Conan de la CI est désormais warm, runs suivants attendus rapides
+- [x] Convention « scénario = critère d'acceptation ou test automatisé » (US-A0.md)
+- [ ] Scénario méta `@infra` (socle.feature + cucumber_infra) — en cours, non commité
 - [ ] Revue + merge de la PR #1 vers `develop`
