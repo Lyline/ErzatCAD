@@ -51,7 +51,11 @@ jobs:
         run: |
           conan profile detect --force
           $profile = Join-Path $env:USERPROFILE '.conan2\profiles\default'
-          (Get-Content $profile) -replace 'cppstd=\d+', 'cppstd=20' |
+          # cppstd=20 : requis par cwt-cucumber. runtime=static : les binaires
+          # précompilés Conan Center (OCCT, gtest, cwt-cucumber) sont publiés
+          # avec MT ; runtime=dynamic (MD) force des builds source (~1h+).
+          (Get-Content $profile) -replace 'cppstd=\d+', 'cppstd=20' `
+                                  -replace 'runtime=\w+', 'runtime=static' |
             Set-Content $profile
           Get-Content $profile
 
